@@ -5,6 +5,15 @@
 
 @view-transition { navigation: auto; }
 
+/* between pages the sky and the header stay put; only the words change */
+#sky { view-transition-name: sky; }
+.top { view-transition-name: top; }
+::view-transition-old(root) { animation: vt-out 0.28s var(--ease, ease) both; }
+::view-transition-new(root) { animation: vt-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+::view-transition-group(sky), ::view-transition-group(top) { animation-duration: 0s; }
+@keyframes vt-out { to { opacity: 0; filter: blur(4px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+
 :root {
   color-scheme: dark;
 
@@ -658,6 +667,7 @@ html:not(.js) .row-date .pm { display: none; }
   border-radius: 0.4rem;
   transition: flex-grow 0.7s var(--ease-out);
   background: #111;
+  text-decoration: none;
 }
 
 .strip img {
@@ -667,6 +677,27 @@ html:not(.js) .row-date .pm { display: none; }
   filter: grayscale(0.75) brightness(0.7) contrast(1.05);
   transform: scale(1.06);
   transition: filter 0.6s var(--ease), transform 1.2s var(--ease-out);
+}
+
+.strip a::after {
+  content: attr(data-cap);
+  position: absolute;
+  left: 0.7rem;
+  bottom: 0.6rem;
+  font: 400 0.66rem/1.2 var(--mono);
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease-out);
+}
+
+.strip a:hover::after, .strip a:focus-visible::after {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
 }
 
 .strip:hover a { flex-grow: 0.7; }

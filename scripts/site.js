@@ -132,17 +132,25 @@
       sky.height = Math.round(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       const n = Math.min(650, Math.round((W * H) / 4200));
+      // the same sky on every page: a seeded generator, so moving between pages feels like one place
+      let h = 0x5eed1e;
+      const rand = () => {
+        h |= 0; h = (h + 0x6d2b79f5) | 0;
+        let t = Math.imul(h ^ (h >>> 15), 1 | h);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
       stars = Array.from({ length: n }, () => {
-        const z = Math.random();
+        const z = rand();
         return {
-          x: Math.random() * W,
-          y: Math.random() * H,
+          x: rand() * W,
+          y: rand() * H,
           z,                                      // depth: 0 far, 1 near
-          r: 0.25 + Math.pow(Math.random(), 3.2) * 1.25 + z * 0.2,
-          a: 0.12 + Math.pow(Math.random(), 1.6) * 0.55,
-          tw: Math.random() * Math.PI * 2,
-          ts: 0.3 + Math.random() * 1.4,
-          c: TINTS[(Math.random() * TINTS.length) | 0],
+          r: 0.25 + Math.pow(rand(), 3.2) * 1.25 + z * 0.2,
+          a: 0.12 + Math.pow(rand(), 1.6) * 0.55,
+          tw: rand() * Math.PI * 2,
+          ts: 0.3 + rand() * 1.4,
+          c: TINTS[(rand() * TINTS.length) | 0],
           glow: 0,
         };
       });
@@ -226,8 +234,8 @@
         // parallax: nearer stars drift more with scroll and pointer
         let y = (s.y - scrollY * (0.03 + s.z * 0.11)) % H;
         if (y < 0) y += H;
-        const px = ptr.active ? (ptr.sx / W - 0.5) * s.z * -10 : 0;
-        const py = ptr.active ? (ptr.sy / H - 0.5) * s.z * -6 : 0;
+        const px = ptr.active && finePointer ? (ptr.sx / W - 0.5) * s.z * -10 : 0;
+        const py = ptr.active && finePointer ? (ptr.sy / H - 0.5) * s.z * -6 : 0;
         const x = s.x + px;
         y += py;
         s.px = x; s.py = y;
@@ -357,6 +365,17 @@
         ptr.x = e.clientX; ptr.y = e.clientY; ptr.active = true;
       }, { passive: true });
       document.addEventListener('pointerleave', () => { ptr.active = false; ptr.x = ptr.y = -9999; });
+    } else if (!reduced) {
+      // on touch screens, a tap lights up the stars under your finger for a moment
+      let off;
+      addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'touch') return;
+        ptr.x = ptr.sx = e.clientX;
+        ptr.y = ptr.sy = e.clientY;
+        ptr.active = true;
+        clearTimeout(off);
+        off = setTimeout(() => { ptr.active = false; }, 1600);
+      }, { passive: true });
     }
     requestAnimationFrame(frame);
   }
@@ -616,7 +635,7 @@
     btn.setAttribute('aria-expanded', String(open));
     const v = $('video', row);
     if (v) {
-      if (open) { v.preload = 'auto'; if (!reduced) v.play().catch(() => {}); }
+      if (open) { v.preload = 'auto'; if (reduced) v.controls = true; else v.play().catch(() => {}); }
       else v.pause();
     }
     const xw = $('[data-xw]', row);
@@ -662,7 +681,7 @@
   const aio = new IntersectionObserver((es) => es.forEach((e) => {
     const el = e.target;
     if (el.tagName === 'VIDEO') {
-      if (e.isIntersecting) { el.preload = 'auto'; if (!reduced) el.play().catch(() => {}); }
+      if (e.isIntersecting) { el.preload = 'auto'; if (reduced) el.controls = true; else el.play().catch(() => {}); }
       else el.pause();
     } else {
       const x = getCrossword(el);
