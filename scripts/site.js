@@ -157,7 +157,52 @@
       const x1 = fromLeft ? W + 20 : -20;
       const len = Math.hypot(x1 - x0, y1 - y0);
       const speed = 34 + Math.random() * 40;              // px / s
-      sats.push({ x0, y0, x1, y1, t0: now, dur: (len / speed) * 1000, flare: Math.random() < 0.35 ? 0.3 + Math.random() * 0.4 : -1 });
+      const id = identify();
+      sats.push({ x0, y0, x1, y1, t0: now, dur: (len / speed) * 1000, ...id, flare: id.flares || Math.random() < 0.15 ? 0.3 + Math.random() * 0.4 : -1 });
+    }
+
+    // every satellite gets a believable identity, the way Satellite Map labels them
+    const rnd = (n) => Math.floor(Math.random() * n);
+    function identify() {
+      const roll = Math.random();
+      if (roll < 0.58) return { name: `STARLINK-${31000 + rnd(4200)}`, alt: 540 + rnd(30), col: '#5b9dff' };
+      if (roll < 0.72) return { name: `ONEWEB-0${100 + rnd(650)}`, alt: 1195 + rnd(15), col: '#a78bfa' };
+      if (roll < 0.82) return { name: `IRIDIUM ${102 + rnd(80)}`, alt: 776 + rnd(8), col: '#fbbf24', flares: true };
+      if (roll < 0.9) return { name: `NOAA ${15 + rnd(6)}`, alt: 830 + rnd(40), col: '#34d399' };
+      if (roll < 0.95) return { name: 'HST', alt: 515 + rnd(10), col: '#f472b6' };
+      return { name: 'ISS (ZARYA)', alt: 415 + rnd(8), col: '#f87171' };
+    }
+
+    function tag(x, y, s) {
+      const label = s.name;
+      const meta = `${s.alt} km`;
+      ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace';
+      const w1 = ctx.measureText(label).width;
+      ctx.font = '400 10px "IBM Plex Mono", ui-monospace, monospace';
+      const w2 = ctx.measureText(meta).width;
+      const w = 22 + w1 + 8 + w2 + 10;
+      let bx = x + 12, by = y - 11;
+      if (bx + w > W - 8) bx = x - 12 - w;
+      ctx.fillStyle = 'rgba(12,13,17,0.88)';
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(bx, by, w, 22, 6) : ctx.rect(bx, by, w, 22);
+      ctx.fill(); ctx.stroke();
+      ctx.fillStyle = s.col;
+      ctx.beginPath(); ctx.arc(bx + 11, by + 11, 3, 0, 6.283); ctx.fill();
+      ctx.textAlign = 'left';
+      ctx.font = '500 10px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.fillStyle = 'rgba(236,235,231,0.95)';
+      ctx.fillText(label, bx + 20, by + 14.5);
+      ctx.font = '400 10px "IBM Plex Mono", ui-monospace, monospace';
+      ctx.fillStyle = 'rgba(236,235,231,0.45)';
+      ctx.fillText(meta, bx + 20 + w1 + 8, by + 14.5);
+      // a selection ring, as if you'd clicked it
+      ctx.strokeStyle = s.col;
+      ctx.globalAlpha = 0.8;
+      ctx.beginPath(); ctx.arc(x, y, 5.5, 0, 6.283); ctx.stroke();
+      ctx.globalAlpha = 1;
     }
 
     function spawnMeteor(now) {
@@ -267,6 +312,8 @@
           ctx.fillStyle = `rgba(255,255,255,${(a - 0.75) * 0.5})`;
           ctx.beginPath(); ctx.arc(x, y, 7, 0, 6.283); ctx.fill();
         }
+        s.hover = ptr.active && Math.hypot(ptr.x - x, ptr.y - y) < 26;
+        if (s.hover) tag(x, y, s);
       }
 
       // a rare meteor
@@ -289,7 +336,8 @@
 
       if (status) {
         const n = sats.length;
-        const txt = n ? `${n} satellite${n > 1 ? 's' : ''} overhead` : `${stars.length} stars · clear skies`;
+        const txt = n === 1 ? `${sats[0].name} overhead · ${sats[0].alt} km`
+          : n ? `${n} satellites overhead` : `${stars.length} stars · clear skies`;
         if (status.textContent !== txt) { status.textContent = txt; status.classList.toggle('seen', n > 0); }
       }
 
@@ -367,10 +415,8 @@
     side.innerHTML = `
       <div class="xw-logo"><img src="/assets/projects/ps-puzzles-logo.webp" alt="" width="40" height="40">PS Puzzles</div>
       <div class="xw-clues">
-        <div><b>Across</b></div>
-        ${XW.words.filter((w) => w.dir === 'across').map((w) => `<div data-n="${w.n}a"><span>${w.n}</span>${w.clue} (${w.ans.length})</div>`).join('')}
-        <div style="margin-top:.6em"><b>Down</b></div>
-        ${XW.words.filter((w) => w.dir === 'down').map((w) => `<div data-n="${w.n}d"><span>${w.n}</span>${w.clue} (${w.ans.length})</div>`).join('')}
+        ${['across', 'down'].map((d) => `<div class="xw-group"><b>${d}</b>${XW.words.filter((w) => w.dir === d)
+          .map((w) => `<div data-n="${w.n}${d[0]}"><span>${w.n}</span>${w.clue} (${w.ans.length})</div>`).join('')}</div>`).join('')}
       </div>
       <div class="xw-status" aria-live="polite"></div>`;
     root.append(grid, side);
@@ -387,7 +433,7 @@
     const clearMarks = () => cells.forEach((x) => x.el.classList.remove('word', 'cur'));
     const highlight = (w, cur) => {
       clearMarks();
-      $$('.xw-clues div[data-n]', side).forEach((d) => d.classList.remove('act'));
+      $$('.xw-clues [data-n]', side).forEach((d) => d.classList.remove('act'));
       if (!w) return;
       w.cells.forEach(([r, c]) => cells.get(key(r, c)).el.classList.add('word'));
       if (cur) cells.get(key(cur[0], cur[1])).el.classList.add('cur');
@@ -402,7 +448,7 @@
     const reset = () => {
       cells.forEach((x) => set(x, ''));
       root.classList.remove('solved');
-      $$('.xw-clues div', side).forEach((d) => d.classList.remove('done', 'act'));
+      $$('.xw-clues [data-n]', side).forEach((d) => d.classList.remove('done', 'act'));
       clearMarks();
     };
 
@@ -688,6 +734,7 @@
       pos.s = 0.9;
     }
     peekOn = trigger;
+    peekRect = trigger.getBoundingClientRect();
     pos.ts = 1;
     peek.classList.add('on');
     if (!peekRaf) peekRaf = requestAnimationFrame(tickPeek);
@@ -705,7 +752,7 @@
     }, 300);
   }
 
-  let colCache = null;
+  let colCache = null, peekRect = null;
   addEventListener('resize', () => { colCache = null; });
   function colRect() {
     if (!colCache) {
@@ -721,16 +768,17 @@
     const gap = 26;
     const col = colRect();
     const room = innerWidth - col.right;
-    let tx;
+    let tx, ty;
     if (room >= w + 64) {
       // wide screens: float in the right-hand margin, drifting a little with the cursor
       tx = col.right + 40 + clamp((pos.tx - col.left) * 0.07, 0, room - w - 64);
+      ty = clamp(pos.ty - h / 2, 12, innerHeight - h - 12);
     } else {
-      // otherwise sit beside the cursor, flipping left near the edge
-      tx = pos.tx + gap;
-      if (tx + w > innerWidth - 12) tx = pos.tx - gap - w;
+      // narrower: hover just above the row (or below, near the top) so it never covers what you're reading
+      const r = peekRect || { top: pos.ty - 20, bottom: pos.ty + 20 };
+      tx = clamp(pos.tx - w * 0.35, 12, innerWidth - w - 12);
+      ty = r.top - h - gap * 0.5 >= 12 ? r.top - h - gap * 0.5 : r.bottom + gap * 0.5;
     }
-    let ty = clamp(pos.ty - h / 2, 12, innerHeight - h - 12);
     const k = reduced ? 1 : 0.16;
     const nx = pos.x + (tx - pos.x) * k;
     pos.vx = nx - pos.x;

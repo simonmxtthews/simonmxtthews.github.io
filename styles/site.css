@@ -32,6 +32,11 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scrollbar-color: var(--faint) transparent;
+  scroll-padding-top: 2rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
@@ -389,6 +394,24 @@ section { margin-top: clamp(4rem, 11vh, 6rem); }
 
 .detail-body > * + * { margin-top: 1rem; }
 
+/* the frame irises open as the row expands */
+.row .detail .frame {
+  clip-path: inset(6% 4% 6% 4% round 0.6rem);
+  transform: scale(0.985);
+  transition: clip-path 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+.row.open .detail .frame {
+  clip-path: inset(0 0 0 0 round 0.6rem);
+  transform: none;
+}
+
+/* without JavaScript, everything is simply open */
+html:not(.js) .detail { grid-template-rows: 1fr; }
+html:not(.js) .detail-body { opacity: 1; transform: none; }
+html:not(.js) .row .detail .frame { clip-path: none; transform: none; }
+html:not(.js) .row-date .pm { display: none; }
+
 .detail-body p { color: #d6d5d1; font-size: 1.06rem; }
 
 .frame {
@@ -579,11 +602,13 @@ section { margin-top: clamp(4rem, 11vh, 6rem); }
 
 .xw-clues {
   display: grid;
-  gap: 1.6cqh;
+  gap: 3.4cqh;
   font-size: 4cqh;
   line-height: 1.3;
   color: #333;
 }
+
+.xw-group { display: grid; gap: 1.2cqh; align-content: start; }
 
 .xw-clues b {
   display: block;
@@ -595,9 +620,9 @@ section { margin-top: clamp(4rem, 11vh, 6rem); }
   color: #888;
 }
 
-.xw-clues div { transition: color 0.2s, background-color 0.2s; border-radius: 3px; padding: 0 0.8cqw; margin: 0 -0.8cqw; }
-.xw-clues div.act { background: #dbeafe; color: #000; }
-.xw-clues div.done { color: #9a9a9a; text-decoration: line-through; text-decoration-color: #bbb; }
+.xw-clues [data-n] { transition: color 0.2s, background-color 0.2s; border-radius: 3px; padding: 0 0.8cqw; margin: 0 -0.8cqw; }
+.xw-clues [data-n].act { background: #dbeafe; color: #000; }
+.xw-clues [data-n].done { color: #9a9a9a; text-decoration: line-through; text-decoration-color: #bbb; }
 .xw-clues span { font-weight: 600; margin-right: 0.35em; }
 
 .xw-status {
@@ -905,4 +930,28 @@ footer .sat.seen { color: var(--muted); }
     transition-duration: 0.001ms !important;
   }
   .js [data-r] { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- crossword on phones: stack it, make the squares tappable ---------- */
+
+@media (max-width: 40rem) {
+  .frame[data-xw] { aspect-ratio: 4 / 5; }
+}
+
+@container (orientation: portrait) {
+  .xw {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    align-content: center;
+    justify-items: center;
+    gap: 5cqh;
+    padding: 0 7cqw;
+  }
+  .xw-grid { --c: min(11.5cqw, 7cqh); }
+  .xw-side { width: 100%; gap: 3cqw; }
+  .xw-logo { font-size: 5cqw; gap: 2.4cqw; }
+  .xw-logo img { width: 7cqw; height: 7cqw; }
+  .xw-clues { font-size: 3.9cqw; gap: 1.4cqw; grid-template-columns: 1fr 1fr; column-gap: 5cqw; }
+  .xw-clues b { font-size: 2.9cqw; }
+  .xw-status { font-size: 3.4cqw; }
 }
