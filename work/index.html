@@ -2,108 +2,156 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Work</title>
-  <link rel="stylesheet" href="/styles/styles.css">
-  <link rel="icon" href="/assets/icon/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work · Simon Matthews</title>
+  <meta name="description" content="Things Simon Matthews has built: Stellar Atlas, Globetracer, PS Puzzles, Satellite Map, SideQuests, thirdauthor and more.">
+  <meta name="theme-color" content="#08080a">
+  <link rel="canonical" href="https://simonmatthews.ca/work/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://simonmatthews.ca/work/">
+  <meta property="og:title" content="Work · Simon Matthews">
+  <meta property="og:description" content="Stellar Atlas, Globetracer, PS Puzzles, Satellite Map, and the things before them.">
+  <meta property="og:image" content="https://simonmatthews.ca/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://simonmatthews.ca/assets/og.png">
+  <link rel="icon" href="/assets/icon/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icon/dot.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <div class="container">
+  <canvas id="sky" aria-hidden="true"></canvas>
 
-    <!-- Header -->
-    <div class="header">
-      <a href="/">
-        <img class="profile-pic" src="../assets/icon/logo.png">
-      </a>
-      <div class="nav">
-        <a href="/work" class="current">Work</a>
-        <a href="/media">Media</a>
-        <a href="mailto:smatthewsbusiness@gmail.com" target="_blank">Contact</a>
-      </div>
-    </div>
-    <div class="content">
-      
-      <h1>Work</h1>
+  <div class="wrap">
+    <header class="top" data-r>
+      <a class="mark" href="/" aria-label="Simon Matthews, home"><span class="dot"></span><span>simonmatthews.ca</span></a>
+      <nav class="nav" aria-label="Site">
+        <a href="/work/" aria-current="page">Work</a>
+        <a href="/media/">Media</a>
+        <a href="/#elsewhere">Contact</a>
+      </nav>
+    </header>
 
-      <div class="horizontal-divider"></div>
-
-      <!-- SIDEQUESTS -->
-      <div class="project-header">
-        <h2>SideQuests</h2>
-        <div class="project-label">2024</div>
+    <main>
+      <div class="page-head">
+        <h1 data-r>Work</h1>
+        <p class="lede muted" data-r>Things I've built, newest first. The recent ones are side projects; the older ones were companies, products and a lot of client work.</p>
       </div>
 
-      <p>SideQuests is a social network connecting and exploring player experiences. Focused on the city of Toronto, events are packaged into playable 'Quests'.</p>
+      <!-- ===================== -->
+      <article class="entry" id="stellar-atlas" style="--tint:#9db4ff">
+        <div class="entry-head" data-r><h2><a href="https://simonmatthews.ca/stellar-atlas/" target="_blank" rel="noopener">Stellar Atlas</a></h2><span class="entry-date">Nov 2026</span></div>
+        <p class="sub" data-r>Every star within 100 light-years, in true 3D.</p>
+        <div class="frame" data-r>
+          <video muted loop playsinline preload="none" data-autoplay poster="/assets/projects/stellar-atlas.webp" aria-label="Orbiting the stellar neighbourhood in Stellar Atlas">
+            <source src="/assets/projects/stellar-atlas.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p data-r>A map of every known star system near the Sun, plotted at its real heliocentric position with the galactic plane laid flat. The catalogue is baked at build time from the HYG database and NASA's Exoplanet Archive, so it runs with no server and no network calls: 4,131 stars and 541 confirmed exoplanets, drawn in a single shader pass.</p>
+        <p data-r>It's a world-building tool as much as a map. Search a star by any name it goes by (proper name, Bayer, Gliese, HD, HIP, or one you've invented), draw routes and jump networks between systems, find the shortest path under your own drive model, tag regions and factions, and scrub the timeline 100,000 years forward to watch proper motion rearrange the neighbourhood. Your world saves locally and exports as a JSON file you can keep in git.</p>
+        <div class="facts" data-r><span>React · three.js · React Three Fiber · Zustand · MiniSearch · IndexedDB</span></div>
+        <div class="links" data-r><a href="https://simonmatthews.ca/stellar-atlas/" target="_blank" rel="noopener">Open the atlas ↗</a><a href="https://github.com/simonmxtthews/stellar-atlas" target="_blank" rel="noopener">Source ↗</a></div>
+      </article>
 
-      <img class="project-banner" src="../assets/work/sq-banner.png">
+      <!-- ===================== -->
+      <article class="entry" id="globetracer" style="--tint:#f5b94a">
+        <div class="entry-head" data-r><h2><a href="https://globetracer.vercel.app" target="_blank" rel="noopener">Globetracer</a></h2><span class="entry-date">Sep 2026</span></div>
+        <p class="sub" data-r>How much of the world can you name?</p>
+        <div class="frame" data-r>
+          <video muted loop playsinline preload="none" data-autoplay poster="/assets/projects/globetracer.webp" aria-label="Naming countries in Globetracer as the globe turns to each one">
+            <source src="/assets/projects/globetracer.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p data-r>A geography quiz on a stylised, hand-drawn 3D globe, with an ascending clock and a local leaderboard. There are four rounds, and each can be played over the whole world or a single continent:</p>
+        <p data-r><b>Countries</b>: type a name and its landmass fills with its flag's dominant colour, dependencies included. <b>Capitals</b>: each one lights a point of light at its real coordinates and traces a glowing border around its country. <b>Flags</b>: the globe turns to put a country behind the flag; name it and the flag falls onto the globe, wrapping round the curve and trimming itself to the border as it lands. <b>Beer</b>: name where a bottle is brewed and it arcs over the globe and stands up on that country.</p>
+        <p data-r>No backend, no accounts, no runtime network calls. Fifteen end-to-end suites drive the real app in a headless browser, and a bad dataset fails the build rather than shipping.</p>
+        <div class="facts" data-r><span>194 countries · 194 capitals · 143 beers</span><span>React · three.js · d3-geo · Playwright</span></div>
+        <div class="links" data-r><a href="https://globetracer.vercel.app" target="_blank" rel="noopener">Play Globetracer ↗</a></div>
+      </article>
 
-      <p>As product lead, I was responsible for design, development and iteration of the platform. Launched web MVP in January 2024, iOS beta in September 2024.</p>
-      <p>Think of it like geocaching but for your experiences.</p>
+      <!-- ===================== -->
+      <article class="entry" id="ps-puzzles" style="--tint:#ff7aa2">
+        <div class="entry-head" data-r><h2><a href="https://pspuzzles.xyz" target="_blank" rel="noopener">PS Puzzles</a></h2><span class="entry-date">2026</span></div>
+        <p class="sub" data-r>Make a puzzle, send it to a friend.</p>
+        <div class="frame" data-r data-xw data-interactive aria-label="A small playable crossword"></div>
+        <p data-r>A little studio for making puzzles for the people you know: crosswords, cryptograms, chess puzzles and trivia rounds. Sign in, build one, and share it as a link that anyone can play without an account.</p>
+        <p data-r>The crossword editor suggests words that fit the pattern you've left in a gap, and exports to the standard <code>.puz</code> format for other solvers. Every shared puzzle generates its own preview image, so it unfurls properly when you drop it in a group chat. The grid above is a real one: click a square and type.</p>
+        <div class="facts" data-r><span>Next.js · Supabase · Tailwind · Vercel OG</span></div>
+        <div class="links" data-r><a href="https://pspuzzles.xyz" target="_blank" rel="noopener">pspuzzles.xyz ↗</a></div>
+      </article>
 
-      <div class="project-gallery">
-        <img src="../assets/work/sq1.png">
-        <img src="../assets/work/sq2.png">
-        <img src="../assets/work/sq3.png">
-        <img src="../assets/work/sq4.png">
-      </div>
+      <!-- ===================== -->
+      <article class="entry" id="satellite-map" style="--tint:#74e0a8">
+        <div class="entry-head" data-r><h2><a href="https://satellite-sky.vercel.app" target="_blank" rel="noopener">Satellite Map</a></h2><span class="entry-date">Aug 2026</span></div>
+        <p class="sub" data-r>Every active satellite in orbit, tracked live.</p>
+        <div class="frame" data-r>
+          <video muted loop playsinline preload="none" data-autoplay poster="/assets/projects/satellite-map.webp" aria-label="The Satellite Map globe, then every Starlink satellite highlighted in yellow">
+            <source src="/assets/projects/satellite-map.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p data-r>An interactive globe showing every cataloged active satellite, around 16,000 objects, in real time. Positions come from CelesTrak's live orbital elements and are propagated with SGP4 in a Web Worker twice a second, then drawn as a single instanced mesh. Inclination, apogee and perigee are all at true scale; only the markers are exaggerated so you can see them.</p>
+        <p data-r>Search by name or NORAD ID, click any satellite to see its altitude, speed and orbit, highlight whole constellations like Starlink, OneWeb, GPS or the stations, scrub time forward, or set your location to see what will pass overhead.</p>
+        <div class="facts" data-r><span>React · three.js · satellite.js · Web Workers</span></div>
+        <div class="links" data-r><a href="https://satellite-sky.vercel.app" target="_blank" rel="noopener">Open the map ↗</a><a href="https://github.com/simonmxtthews/satellite-map" target="_blank" rel="noopener">Source ↗</a></div>
+      </article>
 
-      <div class="horizontal-divider"></div>
+      <!-- ===================== -->
+      <article class="entry" id="sidequests" style="--tint:#ff6a4d">
+        <div class="entry-head" data-r><h2>SideQuests</h2><span class="entry-date">2024</span></div>
+        <p class="sub" data-r>Think of it like geocaching, but for your experiences.</p>
+        <div class="frame" data-r><img src="/assets/work/sq-banner.webp" alt="Three phones showing the SideQuests app on a red gradient" loading="lazy"></div>
+        <p data-r>SideQuests is a social network for connecting and exploring player experiences. Focused on the city of Toronto, events are packaged into playable "Quests".</p>
+        <p data-r>As product lead, I was responsible for the design, development and iteration of the platform. We launched the web MVP in January 2024 and the iOS beta in September 2024.</p>
+        <div class="reel" data-r>
+          <img src="/assets/work/sq1.webp" alt="The SideQuests logo, in light and dark" loading="lazy" width="960" height="540">
+          <img src="/assets/work/sq2.webp" alt="The SideQuests leaderboard on iPhone" loading="lazy" width="960" height="960">
+          <img src="/assets/work/sq3.webp" alt="The SideQuests web app showing a grid of quests" loading="lazy" width="960" height="720">
+          <img src="/assets/work/sq4.webp" alt="The SideQuests map of Toronto on iPhone" loading="lazy" width="848" height="848">
+        </div>
+      </article>
 
-      <!-- THIRDAUTHOR -->
-      <div class="project-header">
-        <h2>thirdauthor</h2>
-        <div class="project-label">2024</div>
-      </div>
+      <!-- ===================== -->
+      <article class="entry" id="thirdauthor" style="--tint:#6cc4ee">
+        <div class="entry-head" data-r><h2><a href="https://thirdauthor.bubbleapps.io/version-test/" target="_blank" rel="noopener">thirdauthor</a></h2><span class="entry-date">2024</span></div>
+        <p class="sub" data-r>An independent journal, with zero distractions.</p>
+        <div class="frame" data-r style="aspect-ratio:3/1"><img src="/assets/work/ta-banner.webp" alt="The thirdauthor wordmark in clouds" loading="lazy"></div>
+        <p data-r>thirdauthor is an independent journaling platform for organizing and sharing your thoughts. Write private or public journals, and add your notes to other people's public ones. Revisit your private journals to collect your thoughts, or your public journals to see what the world has to say.</p>
+        <div class="reel" data-r>
+          <img src="/assets/work/ta-1.webp" alt="Three phones showing thirdauthor journals" loading="lazy" width="960" height="540">
+          <img src="/assets/work/ta-2.webp" alt="The thirdauthor logo in clouds" loading="lazy" width="540" height="540">
+          <img src="/assets/work/ta-3.webp" alt="A thirdauthor journal entry on desktop" loading="lazy" width="816" height="612">
+        </div>
+      </article>
 
-      <p>thirdauthor is an independent journaling platform for you to organize and share your thoughts with zero distractions.</p>
+      <!-- ===================== -->
+      <article class="entry" id="open-concept" style="--tint:#33c48f">
+        <div class="entry-head" data-r><h2>Open Concept Agency</h2><span class="entry-date">2023–2024</span></div>
+        <p class="sub" data-r>Bespoke advertising for small businesses across Ontario.</p>
+        <div class="frame" data-r><img src="/assets/work/oc-banner.webp" alt="The words open concept repeated in a warped pattern" loading="lazy"></div>
+        <p data-r>A creative agency founded in Toronto right after graduation, formalizing years of independent media production and consulting into quality media and an online presence for small businesses.</p>
+        <p class="muted" data-r>Campaign ideation and implementation, visual media production, copywriting, web development, marketing consulting.</p>
+      </article>
 
-      <a href="https://thirdauthor.bubbleapps.io/version-test/" target="_blank">
-        <img class="project-banner" src="../assets/work/ta-banner.png">
-      </a>
+      <!-- ===================== -->
+      <article class="entry" id="media-consulting" style="--tint:#e8b04c">
+        <div class="entry-head" data-r><h2><a href="/media/">Media consulting</a></h2><span class="entry-date">2019–2024</span></div>
+        <p class="sub" data-r>Photo, video and campaigns in Toronto and Kingston.</p>
+        <div class="frame" data-r style="aspect-ratio:16/9"><img src="/assets/work/im-banner.webp" alt="A lit glass elevator shaft inside a dark building" loading="lazy" style="object-position:50% 40%"></div>
+        <p data-r>A freelance media production practice that began in 2019 with photography and grew into commercial video production and advertisement design, working with corporations, restaurants, venues, BIAs, artists and creators.</p>
+        <p class="muted" data-r>Photo and video production, graphic design, copywriting, campaign design, web development, search engine optimization.</p>
+        <div class="links" data-r><a href="/media/">See the photographs →</a></div>
+      </article>
+    </main>
 
-      <p>Write private or public journals, and add your notes on other public journals. Revisit your private journals to collect your thoughts, or your public journals to see what the world has to say!</p>
-
-      <div class="project-gallery">
-        <img src="../assets/work/ta-1.png">
-        <img src="../assets/work/ta-2.png">
-        <img src="../assets/work/ta-3.png">
-      </div>
-
-      <div class="horizontal-divider"></div>
-
-      <!-- OPEN CONCEPT -->
-      <div class="project-header">
-        <h2>Open Concept Agency</h2>
-        <div class="project-label">2023-2024</div>
-      </div>
-
-      <p>A creative agency founded in Toronto offering bespoke advertising solutions to small businesses across the province.</p>
-
-      <img class="project-banner" src="../assets/work/oc-banner.png">
-
-      <p>Launched immediately after graduation, formalizing years of independent media production and consulting experience, providing quality media and relevance for small businesses online.</p>
-
-      <p>Campaign ideation, implementation, visual media production, copywriting, web development, marketing consulting</p>
-
-      <div class="horizontal-divider"></div>
-
-      <!-- MEDIA CONSULTING -->
-      <div class="project-header">
-        <h2>Media Consulting</h2>
-        <div class="project-label">2019-2024</div>
-      </div>
-
-      <p>Began freelance media production career in 2019, beginning with photography services, expanding into commercial video production and advertisement design</p>
-
-      <a href="../media" target="_blank">
-        <img class="project-banner" src="../assets/work/im-banner.png">
-      </a>
-
-      <p>Working with corporations, restaurants, venues, BIAs, artists, creators in Toronto and Kingston Ontario.</p>
-      <p>Photo and video production, graphic design, copywriting, campaign design, web development, search engine optimization</p>
-
-      
-
-    </div>
+    <footer data-r>
+      <span>© 2026 Simon Matthews · <a href="/">home</a></span>
+      <span class="sat" id="sky-status" aria-live="off">clear skies</span>
+    </footer>
   </div>
+
+  <script src="/scripts/site.js" defer></script>
 </body>
+</html>

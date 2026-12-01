@@ -2,77 +2,217 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>simon</title>
-  <link rel="stylesheet" href="/styles/styles.css">
-  <link rel="icon" href="/assets/icon/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simon Matthews</title>
+  <meta name="description" content="Simon Matthews builds applied AI in Toronto, and small web things about orbits, stars, maps and puzzles on the side.">
+  <meta name="theme-color" content="#08080a">
+  <link rel="canonical" href="https://simonmatthews.ca/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://simonmatthews.ca/">
+  <meta property="og:title" content="Simon Matthews">
+  <meta property="og:description" content="Applied AI in Toronto. Small web things about orbits, stars, maps and puzzles on the side.">
+  <meta property="og:image" content="https://simonmatthews.ca/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://simonmatthews.ca/assets/og.png">
+  <link rel="icon" href="/assets/icon/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icon/dot.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <div class="container">
-    
-    <!-- Header -->
-    <div class="header">
-      <a class="current" href="/">
-        <img class="profile-pic" src="../assets/icon/logo.png">
-      </a>
-      <div class="nav">
-        <a href="/work">Work</a>
-        <a href="/media">Media</a>
-        <a href="mailto:smatthewsbusiness@gmail.com" target="_blank">Contact</a>
-      </div>
-    </div>
+  <canvas id="sky" aria-hidden="true"></canvas>
 
-    <!-- Main Content -->
-    <div class="content">
-      <h1>About</h1>
-      <div class="horizontal-divider"></div>
-      <p>👋 I'm Simon, from Canada 🇨🇦, Queen's Commerce class of 2023 🇷🇴</p>
-      <div class="inline-img">
-        <img src="/assets/index/index-cover.png" alt="">
-      </div>
-      <p>Currently living in Toronto, working on Applied AI & AI Agents in the Insuretech space</p>
-      <p>Passionate about technology, aerospace, photography, fitness, writing, food, music...</p>
+  <div class="wrap">
+    <header class="top" data-r>
+      <a class="mark" href="/" aria-label="Simon Matthews, home"><span class="dot"></span><span>simonmatthews.ca</span></a>
+      <nav class="nav" aria-label="Site">
+        <a href="/work/">Work</a>
+        <a href="/media/">Media</a>
+        <a href="#elsewhere">Contact</a>
+      </nav>
+    </header>
 
-      <div class="about-link-section">
-        <a class="about-link" href="/work">
-            <img class="about-link" src="/assets/work/sq-banner.png">
-            <p class="image-hover-text">Work</p>
-        </a>
-        <a class="about-link" href="/media">
-            <img class="about-link" src="/assets/index/index-media.png">
-            <p class="image-hover-text">Media</p>
-        </a>
+    <main>
+      <h1 data-r><span class="name" data-peek="img:/assets/index/index-cover.webp" data-aspect="1" style="--tint:#ffde00">Simon Matthews</span></h1>
+
+      <p class="lede" data-r>I'm a builder from Canada, living in Toronto and working on applied AI and AI agents in insurtech. Queen's Commerce, class of '23.</p>
+      <p class="lede muted" data-r>On the side I make small, slightly obsessive things for the web, lately about orbits, stars, maps and puzzles. Before that I spent years behind a camera. Otherwise: aerospace, fitness, writing, food and music.</p>
+
+      <div class="meta" data-r>
+        <span>Toronto, Canada</span>
+        <span>43.65° N, 79.38° W</span>
+        <span class="live" id="clock">--:--</span>
       </div>
 
-      <!-- Footer -->
-      <div class="about-footer">
-        <div class="about-footer-section">
-          <h2>Contact</h2>
-          <div class="horizontal-divider"></div>
-          <div class="social-link">
-            <a 
-              href="https://www.linkedin.com/in/matthews-s"
-              target="_blank"
-            >
-              <img class="icon-small" src="/assets/icon/linkedin.png" alt="LinkedIn">
+      <!-- ============ RECENT ============ -->
+      <section aria-labelledby="recent">
+        <h2 class="label" id="recent" data-r><span data-scramble>Recent</span><span class="count">2026</span></h2>
+
+        <ul class="list">
+
+          <li class="row" id="stellar-atlas" style="--tint:#9db4ff" data-r>
+            <button class="row-head" aria-expanded="false" aria-controls="d-stellar" data-peek="video:/assets/projects/stellar-atlas.mp4|/assets/projects/stellar-atlas.webp">
+              <span class="row-name">Stellar Atlas</span>
+              <span class="row-desc">Every star within 100 light-years, in true 3D.</span>
+              <span class="row-date">Nov<i class="pm" aria-hidden="true"></i></span>
+            </button>
+            <div class="detail" id="d-stellar">
+              <div class="detail-inner">
+                <div class="detail-body">
+                  <div class="frame">
+                    <video muted loop playsinline preload="none" poster="/assets/projects/stellar-atlas.webp" aria-label="Orbiting the stellar neighbourhood in Stellar Atlas">
+                      <source src="/assets/projects/stellar-atlas.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <p>A map of every known star system near the Sun, plotted at its real position from the HYG catalogue and NASA's Exoplanet Archive. Search a star by any name it goes by, draw routes and jump networks between systems, work out travel times under your own drive model, and run the clock 100,000 years forward to watch the neighbourhood drift.</p>
+                  <p class="muted">Built as a world-building tool: everything you plot is saved locally and exports as a file you can keep in git.</p>
+                  <div class="facts"><span><b>4,131</b> stars</span><span><b>541</b> exoplanets</span><span>React · three.js · custom shaders · IndexedDB</span></div>
+                  <div class="links"><a href="https://simonmatthews.ca/stellar-atlas/" target="_blank" rel="noopener">Open the atlas ↗</a><a href="https://github.com/simonmxtthews/stellar-atlas" target="_blank" rel="noopener">Source ↗</a></div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="row" id="globetracer" style="--tint:#f5b94a" data-r>
+            <button class="row-head" aria-expanded="false" aria-controls="d-globe" data-peek="video:/assets/projects/globetracer.mp4|/assets/projects/globetracer.webp">
+              <span class="row-name">Globetracer</span>
+              <span class="row-desc">Name the whole world, against the clock.</span>
+              <span class="row-date">Sep<i class="pm" aria-hidden="true"></i></span>
+            </button>
+            <div class="detail" id="d-globe">
+              <div class="detail-inner">
+                <div class="detail-body">
+                  <div class="frame">
+                    <video muted loop playsinline preload="none" poster="/assets/projects/globetracer.webp" aria-label="Naming countries in Globetracer as the globe turns to each one">
+                      <source src="/assets/projects/globetracer.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <p>A geography quiz on a hand-drawn 3D globe. Name a country and its landmass fills with the colour of its flag. Name a capital and a point of light comes on where it really is. In the Flags round, the flag falls out of the air and wraps itself onto its country; in the Beer round, a bottle arcs over the globe and stands up where it's brewed.</p>
+                  <p class="muted">Play the whole world or one continent. No accounts and no server: once it's built, it's just files.</p>
+                  <div class="facts"><span><b>194</b> countries</span><span><b>143</b> beers</span><span>React · three.js · d3-geo · Playwright</span></div>
+                  <div class="links"><a href="https://globetracer.vercel.app" target="_blank" rel="noopener">Play Globetracer ↗</a></div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="row" id="ps-puzzles" style="--tint:#ff7aa2" data-r>
+            <button class="row-head" aria-expanded="false" aria-controls="d-puzzles" data-peek="xw">
+              <span class="row-name">PS Puzzles</span>
+              <span class="row-desc">Make a puzzle, send it to a friend.</span>
+              <span class="row-date">Apr<i class="pm" aria-hidden="true"></i></span>
+            </button>
+            <div class="detail" id="d-puzzles">
+              <div class="detail-inner">
+                <div class="detail-body">
+                  <div class="frame" data-xw data-interactive aria-label="A small playable crossword"></div>
+                  <p>Build a crossword, a cryptogram, a chess puzzle or a trivia round, then send it to someone as a link. The crossword editor suggests words that fit the gaps you've left, exports to the standard <code>.puz</code> format, and every shared puzzle unfurls in a group chat with its own preview card.</p>
+                  <p class="muted">The grid above is a real one. Click a square and type to solve it.</p>
+                  <div class="facts"><span><b>4</b> puzzle types</span><span>Next.js · Supabase · Tailwind</span></div>
+                  <div class="links"><a href="https://pspuzzles.xyz" target="_blank" rel="noopener">pspuzzles.xyz ↗</a></div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="row" id="satellite-map" style="--tint:#74e0a8" data-r>
+            <button class="row-head" aria-expanded="false" aria-controls="d-sat" data-peek="video:/assets/projects/satellite-map.mp4|/assets/projects/satellite-map.webp">
+              <span class="row-name">Satellite Map</span>
+              <span class="row-desc">Every active satellite in orbit, tracked live.</span>
+              <span class="row-date">Aug<i class="pm" aria-hidden="true"></i></span>
+            </button>
+            <div class="detail" id="d-sat">
+              <div class="detail-inner">
+                <div class="detail-body">
+                  <div class="frame">
+                    <video muted loop playsinline preload="none" poster="/assets/projects/satellite-map.webp" aria-label="The Satellite Map globe, then every Starlink satellite highlighted in yellow">
+                      <source src="/assets/projects/satellite-map.mp4" type="video/mp4">
+                    </video>
+                  </div>
+                  <p>Around 16,000 satellites, each propagated in real time from CelesTrak's orbital elements and drawn at true scale around a 3D Earth. Search for one by name, click it to see its altitude, speed and orbit, light up whole constellations like Starlink or GPS, scrub time forward, or set your location to see what will pass overhead tonight.</p>
+                  <div class="facts"><span><b>16,000+</b> satellites</span><span>SGP4 in a Web Worker</span><span>React · three.js · satellite.js</span></div>
+                  <div class="links"><a href="https://satellite-sky.vercel.app" target="_blank" rel="noopener">Open the map ↗</a><a href="https://github.com/simonmxtthews/satellite-map" target="_blank" rel="noopener">Source ↗</a></div>
+                </div>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+      </section>
+
+      <!-- ============ EARLIER ============ -->
+      <section aria-labelledby="earlier">
+        <h2 class="label" id="earlier" data-r><span data-scramble>Earlier</span><span class="count">2019–24</span></h2>
+        <ul class="list">
+          <li class="row" style="--tint:#ff6a4d" data-r>
+            <a class="row-head" href="/work/#sidequests" data-peek="img:/assets/work/sq-banner.webp">
+              <span class="row-name">SideQuests</span>
+              <span class="row-desc">Toronto's events, packaged into playable quests.</span>
+              <span class="row-date">2024<span class="arrow" aria-hidden="true">→</span></span>
             </a>
-            <a 
-              href="https://x.com/simonmxtthews"
-              target="_blank"
-            >
-              <img class="icon-small" src="/assets/icon/x.png" alt="X">
+          </li>
+          <li class="row" style="--tint:#6cc4ee" data-r>
+            <a class="row-head" href="/work/#thirdauthor" data-peek="img:/assets/work/ta-1.webp">
+              <span class="row-name">thirdauthor</span>
+              <span class="row-desc">A journal with zero distractions, private or public.</span>
+              <span class="row-date">2024<span class="arrow" aria-hidden="true">→</span></span>
             </a>
-            <a 
-              href="mailto:smatthewsbusiness@gmail.com"
-              target="_blank"
-            >
-              <img class="icon-small" src="/assets/icon/email.png" alt="Email">
+          </li>
+          <li class="row" style="--tint:#33c48f" data-r>
+            <a class="row-head" href="/work/#open-concept" data-peek="img:/assets/work/oc-banner.webp">
+              <span class="row-name">Open Concept</span>
+              <span class="row-desc">A creative agency for Ontario small businesses.</span>
+              <span class="row-date">2023–24<span class="arrow" aria-hidden="true">→</span></span>
             </a>
-          </div>
-          <p></p>
+          </li>
+          <li class="row" style="--tint:#e8b04c" data-r>
+            <a class="row-head" href="/work/#media-consulting" data-peek="img:/assets/work/im-banner.webp">
+              <span class="row-name">Media consulting</span>
+              <span class="row-desc">Photo, video and campaigns for brands and venues.</span>
+              <span class="row-date">2019–24<span class="arrow" aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============ PHOTOGRAPHY ============ -->
+      <section aria-labelledby="photos">
+        <h2 class="label" id="photos" data-r><span data-scramble>Photographs</span><span class="count">2019–23</span></h2>
+        <div class="strip" data-r>
+          <a href="/media/#queens" aria-label="Queen's football"><img src="/assets/media/qu-1.webp" alt="A Queen's football player charging onto the field behind a gold flag" loading="lazy"></a>
+          <a href="/media/#yorkville" aria-label="Light trails, Toronto"><img src="/assets/media/yv-1.webp" alt="Car light trails streaking past the Royal Ontario Museum at night" loading="lazy"></a>
+          <a href="/media/#queens" aria-label="Food truck at dusk"><img src="/assets/media/qu-3.webp" alt="A food truck under a pink dusk sky, reflected in a wet street" loading="lazy"></a>
+          <a href="/media/#smith" aria-label="The Smith Hotel"><img src="/assets/media/sh-4.webp" alt="A warm-lit hotel suite with a rust armchair and a black floor lamp" loading="lazy"></a>
+          <a href="/media/#queens" aria-label="Live music"><img src="/assets/media/qu-4.webp" alt="A singer under red and blue stage lights" loading="lazy"></a>
+          <a href="/media/#yorkville" aria-label="Yorkville at night"><img src="/assets/media/yv-8.webp" alt="A lone figure outside a glowing storefront at night" loading="lazy"></a>
         </div>
-      </div>
-    </div>
+        <a class="more" href="/media/" data-r>All photographs →</a>
+      </section>
+
+      <!-- ============ ELSEWHERE ============ -->
+      <section aria-labelledby="elsewhere">
+        <h2 class="label" id="elsewhere" data-r><span data-scramble>Elsewhere</span></h2>
+        <p data-r>The best way to reach me is <a href="mailto:smatthewsbusiness@gmail.com">email</a><button class="copy" type="button" data-copy="smatthewsbusiness@gmail.com" aria-label="Copy email address">copy</button>. I'm always happy to talk about something you're building.</p>
+        <div class="elsewhere" data-r>
+          <a href="https://www.linkedin.com/in/matthews-s" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://x.com/simonmxtthews" target="_blank" rel="noopener">X ↗</a>
+          <a href="https://github.com/simonmxtthews" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </section>
+    </main>
+
+    <footer data-r>
+      <span>© 2026 Simon Matthews · written by hand</span>
+      <span class="sat" id="sky-status" aria-live="off">clear skies</span>
+    </footer>
   </div>
+
+  <div class="peek" aria-hidden="true"></div>
+  <script src="/scripts/site.js" defer></script>
 </body>
 </html>

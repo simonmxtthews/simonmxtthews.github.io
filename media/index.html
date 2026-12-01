@@ -2,92 +2,108 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Media</title>
-  <link rel="stylesheet" href="/styles/styles.css">
-  <link rel="icon" href="/assets/icon/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media · Simon Matthews</title>
+  <meta name="description" content="Photography by Simon Matthews: Queen's University, The Smith Hotel, and the Bloor-Yorkville BIA.">
+  <meta name="theme-color" content="#08080a">
+  <link rel="canonical" href="https://simonmatthews.ca/media/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://simonmatthews.ca/media/">
+  <meta property="og:title" content="Media · Simon Matthews">
+  <meta property="og:description" content="Photography from Queen's University, The Smith Hotel, and Bloor-Yorkville.">
+  <meta property="og:image" content="https://simonmatthews.ca/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://simonmatthews.ca/assets/og.png">
+  <link rel="icon" href="/assets/icon/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/icon/dot.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-  <div class="container">
+  <canvas id="sky" aria-hidden="true"></canvas>
 
-    <!-- Header -->
-    <div class="header">
-      <a href="/">
-        <img class="profile-pic" src="../assets/icon/logo.png">
-      </a>
-      <div class="nav">
-        <a href="/work">Work</a>
-        <a class="current" href="/media">Media</a>
-        <a href="mailto:simon.matthews@queensu.ca" target="_blank">Contact</a>
-      </div>
-    </div>
+  <div class="wrap">
+    <header class="top" data-r>
+      <a class="mark" href="/" aria-label="Simon Matthews, home"><span class="dot"></span><span>simonmatthews.ca</span></a>
+      <nav class="nav" aria-label="Site">
+        <a href="/work/">Work</a>
+        <a href="/media/" aria-current="page">Media</a>
+        <a href="/#elsewhere">Contact</a>
+      </nav>
+    </header>
 
-    <!-- Content -->
-    <div class="content">
-      <h1>Media</h1>
-      <div class="horizontal-divider"></div>
-
-      <div class="project-header">
-        <h2>Queen's University</h2>
-        <div class="project-label">2021 - 2023</div>
+    <main>
+      <div class="page-head">
+        <h1 data-r>Media</h1>
+        <p class="lede muted" data-r>Photo and video work from 2019 to 2023, mostly in Kingston and Toronto. Click any photograph to see it larger.</p>
       </div>
 
-      <p>Led multimedia coverage of university events across multiple campus journalism platforms. Collaborated with StudioQ, the university's official creative media agency, while managing independent freelance contracts to document campus life and institutional milestones.</p>
+      <article class="entry" id="queens" data-set="Queen's University, 2021–2023" style="--tint:#ffde00">
+        <div class="entry-head" data-r><h2>Queen's University</h2><span class="entry-date">2021–2023</span></div>
+        <p data-r>Led multimedia coverage of university events across several campus journalism platforms. Worked with StudioQ, the university's official creative media agency, while running independent freelance contracts documenting campus life and institutional milestones.</p>
+        <div class="gallery" data-r>
+          <button type="button" data-full="/assets/media/qu-1.webp"><img src="/assets/media/qu-1.webp" alt="A Queen's football player charging onto the field behind a gold flag" width="639" height="550" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/qu-2.webp"><img src="/assets/media/qu-2.webp" alt="A basketball player mid-dunk in a packed gym" width="683" height="922" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/qu-3.webp"><img src="/assets/media/qu-3.webp" alt="A food truck under a pink dusk sky, reflected in a wet street" width="910" height="595" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/qu-4.webp"><img src="/assets/media/qu-4.webp" alt="A singer under red and blue stage lights" width="690" height="814" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/qu-5.webp"><img src="/assets/media/qu-5.webp" alt="Two performers singing under purple light" width="683" height="961" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/qu-6.webp"><img src="/assets/media/qu-6.webp" alt="Two silhouettes at sunset framed by angular concrete" width="785" height="981" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/qu-7.webp"><img src="/assets/media/qu-7.webp" alt="A student in a suit celebrating on a lawn in front of a crowd" width="1024" height="622" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/qu-8.webp"><img src="/assets/media/qu-8.webp" alt="A soft-focus waterfront at golden hour" width="972" height="777" loading="lazy"></button>
+        </div>
+      </article>
 
-      <div class="project-gallery">
-        <img src="../assets/media/qu-1.png">
-        <img src="../assets/media/qu-2.png">
-        <img src="../assets/media/qu-3.png">
-        <img src="../assets/media/qu-4.png">
-        <img src="../assets/media/qu-5.png">
-        <img src="../assets/media/qu-6.png">
-        <img src="../assets/media/qu-7.png">
-        <img src="../assets/media/qu-8.png">
-      </div>
+      <article class="entry" id="smith" data-set="The Smith Hotel, 2022" style="--tint:#e8b04c">
+        <div class="entry-head" data-r><h2>The Smith Hotel</h2><span class="entry-date">2022</span></div>
+        <p data-r>Commissioned to document the opening of Kingston's luxury boutique hotel, with photo and video coverage of the property's first days and its architectural character.</p>
+        <div class="gallery" data-r>
+          <button type="button" data-full="/assets/media/sh-1.webp"><img src="/assets/media/sh-1.webp" alt="An open-plan suite with a stone wall and pendant lights" width="1200" height="800" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/sh-2.webp"><img src="/assets/media/sh-2.webp" alt="A kitchen counter with a cookbook and wine, reflected in the stone" width="1200" height="800" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/sh-3.webp"><img src="/assets/media/sh-3.webp" alt="A suite with exposed timber ceiling and a dining table" width="1183" height="788" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/sh-4.webp"><img src="/assets/media/sh-4.webp" alt="A warm-lit suite with a rust armchair and a black floor lamp" width="1200" height="800" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/sh-5.webp"><img src="/assets/media/sh-5.webp" alt="A ceramic bowl on a terrazzo side table beside a leather sofa" width="800" height="800" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/sh-6.webp"><img src="/assets/media/sh-6.webp" alt="The hotel's sign framed by greenery and a stone church" width="1200" height="800" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/sh-7.webp"><img src="/assets/media/sh-7.webp" alt="A glass entrance flanked by potted plants" width="795" height="993" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/sh-8.webp"><img src="/assets/media/sh-8.webp" alt="The hotel's stone facade on a street corner" width="800" height="1000" loading="lazy"></button>
+        </div>
+      </article>
 
-      <div class="horizontal-divider"></div>
+      <article class="entry" id="yorkville" data-set="Bloor-Yorkville BIA, 2019–2021" style="--tint:#9db4ff">
+        <div class="entry-head" data-r><h2>Bloor-Yorkville BIA</h2><span class="entry-date">2019–2021</span></div>
+        <p data-r>Lifestyle and commercial photography of Toronto's luxury retail district, for the Business Improvement Area's marketing in one of Canada's best-known shopping streets.</p>
+        <div class="gallery" data-r>
+          <button type="button" data-full="/assets/media/yv-1.webp"><img src="/assets/media/yv-1.webp" alt="Car light trails streaking past the Royal Ontario Museum at night" width="686" height="857" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/yv-2.webp"><img src="/assets/media/yv-2.webp" alt="Eyeglasses on a lit display shelf" width="571" height="857" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/yv-3.webp"><img src="/assets/media/yv-3.webp" alt="A crowd walking past a restaurant patio on a busy street" width="1152" height="768" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/yv-5.webp"><img src="/assets/media/yv-5.webp" alt="Staff tending a patio under a bright green tree" width="571" height="857" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/yv-6.webp"><img src="/assets/media/yv-6.webp" alt="A planter of tulips and daffodils outside a storefront" width="539" height="857" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/yv-7.webp"><img src="/assets/media/yv-7.webp" alt="A glowing department store at night, reflected on wet pavement" width="571" height="857" loading="lazy"></button>
+          <button type="button" data-full="/assets/media/yv-8.webp"><img src="/assets/media/yv-8.webp" alt="A lone figure outside a glowing storefront at night" width="762" height="857" loading="lazy"></button>
+        </div>
+      </article>
+    </main>
 
-      <div class="project-header">
-        <h2>The Smith Hotel</h2>
-        <div class="project-label">2022</div>
-      </div>
-
-      <p>Commissioned to document the landmark opening of Kingston's premier luxury boutique hotel, delivering photo and video coverage which captured the property's inaugural moments and distinctive architectural character.</p>
-
-      <div class="project-gallery">
-        <img src="../assets/media/sh-1.png">
-        <img src="../assets/media/sh-2.png">
-        <img src="../assets/media/sh-3.png">
-        <img src="../assets/media/sh-4.png">
-        <img src="../assets/media/sh-5.png">
-        <img src="../assets/media/sh-6.png">
-        <img src="../assets/media/sh-7.png">
-        <img src="../assets/media/sh-8.png">
-      </div>
-
-      <div class="horizontal-divider"></div>
-
-      <div class="project-header">
-        <h2>Bloor-Yorkville BIA</h2>
-        <div class="project-label">2019 - 2021</div>
-      </div>
-
-      <p>Produced visual content showcasing Toronto's luxury retail district, delivering lifestyle and commercial photography to support the Business Improvement Area's marketing initiatives in one of Canada's most prestigious shopping destinations.</p>
-
-      <div class="project-gallery">
-        <img src="../assets/media/yv-1.png">
-        <img src="../assets/media/yv-2.png">
-        <img src="../assets/media/yv-3.png">
-        <img src="../assets/media/yv-4.png">
-        <img src="../assets/media/yv-5.png">
-        <img src="../assets/media/yv-6.png">
-        <img src="../assets/media/yv-7.png">
-        <img src="../assets/media/yv-8.png">
-      </div>
-
-      <div class="horizontal-divider"></div>
-
-
-    </div>
+    <footer data-r>
+      <span>© 2026 Simon Matthews · <a href="/">home</a></span>
+      <span class="sat" id="sky-status" aria-live="off">clear skies</span>
+    </footer>
   </div>
+
+  <dialog class="lightbox" aria-label="Photograph">
+    <img src="" alt="">
+    <div class="lb-bar">
+      <span><span class="lb-count"></span> &nbsp; <span class="lb-cap"></span></span>
+      <span>
+        <button type="button" data-prev aria-label="Previous photograph">← prev</button>
+        <button type="button" data-next aria-label="Next photograph">next →</button>
+        <button type="button" data-close aria-label="Close">close ✕</button>
+      </span>
+    </div>
+  </dialog>
+
+  <script src="/scripts/site.js" defer></script>
 </body>
+</html>
